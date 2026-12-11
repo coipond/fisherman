@@ -21,7 +21,6 @@ a `CONTRACT` (a `fisherman.contracts.Contract`) for that section.
 from __future__ import annotations
 
 import importlib
-import sys
 from importlib import metadata
 from typing import TYPE_CHECKING, Any, Protocol
 
@@ -154,11 +153,7 @@ def build(kind: str, cfg: dict[str, Any]) -> Any:
 
 def _entry_point(kind: str, type_name: str) -> str | None:
     group = f"fisherman.{kind}"
-    if sys.version_info >= (3, 10):
-        candidates = metadata.entry_points(group=group)
-    else:  # Python 3.9 returns a mapping of groups
-        candidates = metadata.entry_points().get(group, [])
-    for point in candidates:
+    for point in metadata.entry_points(group=group):
         if point.name == type_name:
             return str(point.value)
     return None

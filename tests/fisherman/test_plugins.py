@@ -1,4 +1,3 @@
-import sys
 import unittest
 from unittest import mock
 
@@ -25,8 +24,6 @@ class PluginsTest(unittest.TestCase):
 
     def test_entry_points(self):
         found = [EntryPoint("mine", "fisherman.records.none:NoRecords")]
-        if sys.version_info < (3, 10):
-            found = {"fisherman.records": found}  # Python 3.9 returns a mapping of groups
         with mock.patch("importlib.metadata.entry_points", return_value=found):
             self.assertIs(plugins.resolve("records", "mine"), NoRecords)
 
