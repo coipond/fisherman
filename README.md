@@ -139,7 +139,7 @@ pip install -r requirements-lint.txt -e . -e plugins/fisherman-redmine
 bin/lint
 ```
 
-`bin/lint` runs what CI runs: Ruff with every rule set, mypy in strict mode, pydoclint (every argument documented, docstrings matching signatures), and both packages' specs with at least 95% branch coverage. CI also runs the specs on Python 3.9 to 3.14 and lints the workflows. See [CONTRIBUTING.md](CONTRIBUTING.md).
+`bin/lint` runs what CI runs: Ruff with every rule set, mypy in strict mode, pydoclint (every argument documented, docstrings matching signatures), and both packages' specs with at least 95% branch coverage. CI also runs the specs on Python 3.10 to 3.14 and lints the workflows. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

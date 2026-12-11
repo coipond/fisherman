@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Catches prompt injection and authority spoofing in what AI agents read and write. Runs local LLMs only and checks claims against the record."
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
@@ -27,7 +27,7 @@ fisherman = ["pipeline/templates/*.txt"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -77,7 +77,6 @@ known-first-party = ["fisherman", "fisherman_redmine"]
 quote-style = "double"
 
 [tool.mypy]
-# mypy needs 3.10+; the 3.9 runtime is covered by the test matrix
 python_version = "3.10"
 strict = true
 warn_unreachable = true

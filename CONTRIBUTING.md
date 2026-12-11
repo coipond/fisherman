@@ -11,7 +11,7 @@ Every pull request must pass:
 - `ruff check` with all rules and `ruff format --check`,
 - `mypy` in strict mode,
 - `pydoclint`: every public class, function and argument documented, docstrings matching signatures,
-- the specs on Python 3.9 to 3.14, with at least 95% branch coverage.
+- the specs on Python 3.10 to 3.14, with at least 95% branch coverage.
 
 Run all of it locally with:
 

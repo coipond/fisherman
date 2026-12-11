@@ -16,15 +16,6 @@
   "labels": [
     "dependencies"
   ],
-  "packageRules": [
-    {
-      "description": "setuptools 83+ requires Python 3.10; hold the build backend while Python 3.9 (the macOS system Python) is supported",
-      "matchPackageNames": [
-        "setuptools"
-      ],
-      "allowedVersions": "<83"
-    }
-  ],
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "labels": [
