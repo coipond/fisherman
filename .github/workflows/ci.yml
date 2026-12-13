@@ -6,6 +6,7 @@ concurrency:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [ master ]
   push:
     branches: [ master ]
@@ -17,6 +18,7 @@ permissions:
 
 jobs:
   ruff:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -34,6 +36,7 @@ jobs:
         run: ruff format --check fisherman tests plugins/fisherman-redmine
 
   mypy:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -49,6 +52,7 @@ jobs:
         run: mypy
 
   pydoclint:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -64,6 +68,7 @@ jobs:
         run: pydoclint fisherman plugins/fisherman-redmine/fisherman_redmine
 
   specs:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -96,6 +101,7 @@ jobs:
           coverage report
 
   specs-redmine:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -125,6 +131,7 @@ jobs:
           coverage report
 
   docker:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -145,6 +152,7 @@ jobs:
           test "$(docker run --rm --entrypoint id fisherman:ci -u)" = "10001"
 
   action-pins:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -159,6 +167,7 @@ jobs:
           fi
 
   actionlint:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -174,7 +183,7 @@ jobs:
     name: CI Success
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: always()
+    if: (always()) && github.event.pull_request.draft != true
     needs:
       - ruff
       - mypy
