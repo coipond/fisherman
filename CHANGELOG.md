@@ -6,6 +6,7 @@
 - [Maintenance] Run Fisherman only as a container built from the `Dockerfile`: drop the macOS LaunchDaemon and the systemd unit for Fisherman, and keep the llama-server LaunchDaemon under `deploy/llama-server`.
 - [Maintenance] Require Python 3.10 or newer for both packages: Python 3.9 is end of life and no longer available on GitHub's Ubuntu 26.04 runners. Drop 3.9 from CI, the 3.9 entry-point shim and the `setuptools<83` hold.
 - [Maintenance] Turn off Renovate automerge: every dependency update is merged by hand.
+- [Maintenance] Lint the workflow files for security mistakes with zizmor in CI (template injection, token permissions, persisted checkout credentials, action pins): on every change to `.github` and weekly.
 
 ## 0.2.0 (Unreleased)
 - **[Feature]** Resolve plug-ins by built-in name, by `fisherman.sources` / `fisherman.records` / `fisherman.alerts` entry points, or by a `package.module:Class` path, so integrations can live outside this repository.
